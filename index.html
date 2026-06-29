@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Checker</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.container{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    width:400px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+textarea{
+    width:100%;
+    height:150px;
+    padding:10px;
+    font-size:16px;
+}
+button{
+    margin-top:10px;
+    width:100%;
+    padding:10px;
+    font-size:16px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+#result{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Grammar Checker</h2>
+
+<textarea id="text" placeholder="Type your text..."></textarea>
+
+<button onclick="checkGrammar()">Check Grammar</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function checkGrammar(){
+    let text = document.getElementById("text").value.trim();
+
+    if(text===""){
+        document.getElementById("result").innerHTML="Please enter some text.";
+        return;
+    }
+
+    let corrected = text;
+
+    corrected = corrected.replace(/\bi\b/g,"I");
+    corrected = corrected.replace(/\bdont\b/gi,"don't");
+    corrected = corrected.replace(/\bcant\b/gi,"can't");
+    corrected = corrected.replace(/\bim\b/gi,"I'm");
+    corrected = corrected.replace(/\bu\b/gi,"you");
+
+    document.getElementById("result").innerHTML =
+        "<b>Corrected Text:</b><br>" + corrected;
+}
+</script>
+
+</body>
+</html>
